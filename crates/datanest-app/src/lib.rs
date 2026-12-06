@@ -251,7 +251,7 @@ impl DataNestApp {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct EditOutcome {
     pub detail: RecordDetail,
     pub written_to_source: bool,
