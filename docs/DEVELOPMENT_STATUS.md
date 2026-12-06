@@ -12,9 +12,9 @@ Updated: 2026-12-06 · Version 1.0.0
 | 3 | Search (FTS5 + exact/partial/fuzzy, Arabic normalisation) + adaptive results backend | ✅ Done, integration-tested |
 | 4 | Source write-back pipeline (backup→temp→validate→atomic replace, conflict detection) for CSV/TSV/TXT, JSON, JSONL/NDJSON, VCF | ✅ Done, integration-tested incl. external-change conflict |
 | 5 | Export engine (XLSX, ODS, CSV, TSV, TXT, JSON, JSONL, NDJSON, XML, VCF, HTML, SQLite; scopes, field selection, splitting, RTL) | ✅ Done, round-trip tested |
-| 6 | Tauri 2 shell (IPC commands, independent windows, progress/cancel, capabilities) | ✅ Source complete; **not compiled in the dev sandbox** (needs Windows/WebView2) — CI workflow provided |
-| 7 | React frontend (design system tokens, Home/Library/Dataset/Record/Settings/Import wizard, RTL, dark/light) | ✅ Typechecks + production build passes; browser-preview adapter for out-of-Tauri preview |
-| 8 | Packaging (NSIS config, portable assembly script, make_icons) | ✅ Scripts + CI ready; installer produced by the Windows CI workflow / `scripts/build-windows.ps1` on a Windows machine |
+| 6 | Tauri 2 shell (IPC commands, independent windows, progress/cancel, capabilities) | ✅ Compiles and builds on Windows CI (shell-only compile fixes applied from CI logs: imports, moved `job_id`, opener path type, `EditOutcome: Serialize`) |
+| 7 | React frontend (design system tokens, Home/Library/Dataset/Record/Settings/Import wizard, RTL, dark/light) | ✅ Typechecks + production build passes (also in CI); browser-preview adapter for out-of-Tauri preview |
+| 8 | Packaging (NSIS config, portable assembly script, make_icons) | ✅ **Built by GitHub Actions (windows-latest)**: `DataNest_1.0.0_x64-setup.exe`, MSI and portable zip published in the v1.0.0 GitHub Release |
 | 9 | Docs & reports (this set) | ✅ Done |
 
 ## Verification in this environment
@@ -22,7 +22,7 @@ Updated: 2026-12-06 · Version 1.0.0
 - `cargo test --workspace` — **21 tests pass** (6 core units, 2 storage/search units, 13 end-to-end integration tests). See TEST_REPORT.md.
 - `npm run build` (tsc + Vite) — passes; bundle ≈ 314 KB JS (95 KB gzip) + 28 KB CSS.
 - Benchmark harness (`examples/bench.rs`) measured on the dev device — see PERFORMANCE.md. No invented numbers.
-- Tauri shell JSON/TOML configs validated; Rust shell code reviewed against Tauri 2 APIs but **not compiled here** (no WebView2/Windows toolchain in the sandbox). First Windows build may surface minor shell-only compile fixes — the headless workspace is unaffected.
+- **Windows CI (GitHub Actions, windows-latest)**: Tests workflow green; Build Windows workflow green — NSIS Setup.exe + MSI built by tauri-action and `datanest.exe` (PE32+ x86-64, 10.7 MB) verified from the portable artifact. Published as the v1.0.0 GitHub Release with all three assets. (Initial CI failures — Rust 1.82 vs edition2024 lockfile deps, shell compile errors, missing `contents:write` — were diagnosed from CI logs and fixed.)
 
 ## Deliberately incomplete / deferred
 

@@ -32,9 +32,14 @@ Integration tests (13, `crates/datanest-app/tests/integration.rs`) — each buil
 - TypeScript strict check: **passes** (0 errors).
 - Production bundle: JS ≈ 314 KB (94.9 KB gzip), CSS ≈ 27.7 KB (5.7 KB gzip), plus small lazy chunks for Tauri API modules and the preview adapter.
 
+## Windows CI execution (GitHub Actions)
+
+- **Tests workflow: green** — frontend build + `cargo test --workspace` (21 tests) + `cargo fmt --check` on ubuntu-latest.
+- **Build Windows workflow: green** on windows-latest — headless tests, then tauri-action builds the NSIS installer + MSI; the portable step zips `datanest.exe` (verified: MS PE32+ GUI x86-64, 10,697,216 bytes). Tag `v1.0.0` produced the published GitHub Release with `DataNest_1.0.0_x64-setup.exe`, `DataNest_1.0.0_x64_en-US.msi`, and `DataNest-Portable.zip`.
+- Three initial failures were diagnosed from CI logs and fixed: Rust 1.82 pin vs edition2024 dependencies (now stable/≥1.85), five Tauri-shell compile errors, and missing `contents: write` permission for release creation.
+
 ## Not executed in this sandbox (honest gaps)
 
-- Tauri shell compilation and NSIS/portable packaging — require a Windows toolchain/WebView2; provided via `.github/workflows/build-windows.yml` and `scripts/build-windows.ps1`.
-- Clean-VM Windows install test (no dev tools) — pending first CI Windows build.
+- Clean-VM Windows install test (no dev tools) — the installer is built and the portable exe verified as a PE binary, but a hands-on install-and-launch test on a clean Windows desktop is still pending.
 - 500k/1M-row benchmarks and screenshot QA — see PERFORMANCE.md / KNOWN_LIMITATIONS.md.
 - Real-world XLS (binary) and macro-enabled XLSM fixtures — XLSX/XLSM content paths are exercised via calamine; a genuine VBA workbook fixture was not available in the sandbox.

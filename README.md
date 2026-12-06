@@ -72,6 +72,6 @@ scripts/              build scripts + icon generator
 
 ## Status honesty
 
-The headless Rust workspace and the frontend build and pass their test suites in CI (`.github/workflows/`). The Windows installer/portable builds run on the *Build Windows* GitHub workflow (Windows runner). See [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md) for what is deliberately not yet supported, and [docs/DEVELOPMENT_STATUS.md](docs/DEVELOPMENT_STATUS.md) for phase-by-phase status.
+The headless Rust workspace and the frontend build and pass their test suites in CI (`.github/workflows/`), and the **Windows build is green on GitHub Actions (windows-latest)**: the v1.0.0 release ships `DataNest_1.0.0_x64-setup.exe`, the MSI, and `DataNest-Portable.zip`. See [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md) for what is deliberately not yet supported, and [docs/DEVELOPMENT_STATUS.md](docs/DEVELOPMENT_STATUS.md) for phase-by-phase status.
 
 License: MIT OR Apache-2.0. See [docs/THIRD_PARTY_LICENSES.md](docs/THIRD_PARTY_LICENSES.md).

@@ -29,7 +29,7 @@ Honest list of what DataNest 1.0 does **not** do (yet). Anything not listed here
 
 ## Desktop shell & packaging
 
-- The Tauri shell (`src-tauri`) and Windows installer/portable were **not compiled in the original dev sandbox** (no Windows/WebView2 toolchain there). They are built by `.github/workflows/build-windows.yml` on a Windows runner, or locally via `scripts/build-windows.ps1`. First Windows build may need minor shell-only fixes; the headless crates are the tested core.
+- The Tauri shell builds on GitHub Actions (windows-latest) and the v1.0.0 release assets (Setup.exe/MSI/portable zip) are published. A hands-on install-and-launch test on a clean Windows desktop (no dev tools) has not yet been performed — the portable `datanest.exe` is verified as a PE32+ binary, but first-run behaviour on a pristine machine is unproven.
 - `src-tauri/Cargo.lock` is generated on the first Windows build (the root workspace lock is committed).
 - Dataset window geometry is saved/restored; multi-monitor positions may clamp to the primary display by the OS.
 - macOS/Linux bundles are possible via Tauri (`cargo tauri build`) but only the Windows targets are part of this release's CI.
