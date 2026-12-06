@@ -1,0 +1,52 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/datanest-core",
+    "crates/datanest-storage",
+    "crates/datanest-import",
+    "crates/datanest-export",
+    "crates/datanest-writeback",
+    "crates/datanest-app",
+]
+# The Tauri shell is intentionally a separate workspace member-less package:
+# it can only be built on Windows/macOS/Linux with the desktop toolchain.
+exclude = ["src-tauri"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.82"
+license = "MIT OR Apache-2.0"
+authors = ["DataNest Team"]
+
+[workspace.dependencies]
+datanest-core = { path = "crates/datanest-core" }
+datanest-storage = { path = "crates/datanest-storage" }
+datanest-import = { path = "crates/datanest-import" }
+datanest-export = { path = "crates/datanest-export" }
+datanest-writeback = { path = "crates/datanest-writeback" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+sha2 = "0.10"
+tempfile = "3"
+rusqlite = { version = "0.32", features = ["bundled"] }
+csv = "1.3"
+encoding_rs = "0.8"
+calamine = { version = "0.26", features = ["dates"] }
+quick-xml = "0.36"
+scraper = "0.20"
+# Pinned: calamine 0.26 does not compile against zip >= 2.3 (ZipFile gained a
+# generic parameter). Revisit when calamine is upgraded.
+zip = { version = "=2.2.0", default-features = false, features = ["deflate"] }
+rust_xlsxwriter = "0.79"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = "symbols"
+panic = "abort"

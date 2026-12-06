@@ -1,0 +1,17 @@
+[package]
+name = "datanest-writeback"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Transactional source write-back for DataNest"
+
+[dependencies]
+datanest-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+csv.workspace = true
+encoding_rs.workspace = true
+sha2.workspace = true
+tempfile.workspace = true
+chrono.workspace = true

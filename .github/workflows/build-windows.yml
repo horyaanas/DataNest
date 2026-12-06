@@ -1,0 +1,65 @@
+name: Build Windows (installer + portable)
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust (MSVC)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+
+      - name: Rust cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            . -> target
+            src-tauri -> src-tauri/target
+
+      - name: Install frontend dependencies
+        working-directory: ui
+        run: npm ci
+
+      - name: Run Rust tests (headless workspace)
+        run: cargo test --workspace
+
+      - name: Build Tauri app (NSIS installer + MSI)
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || '' }}
+          releaseName: "DataNest ${{ github.ref_name }}"
+          releaseBody: "See docs/USER_GUIDE.md for installation instructions."
+          releaseDraft: true
+          prerelease: false
+          args: --target x86_64-pc-windows-msvc
+
+      - name: Assemble portable release
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path artifacts/DataNest-Portable | Out-Null
+          Copy-Item src-tauri/target/x86_64-pc-windows-msvc/release/datanest.exe artifacts/DataNest-Portable/ -Force
+          Copy-Item docs/USER_GUIDE.md artifacts/DataNest-Portable/ -Force -ErrorAction SilentlyContinue
+          Compress-Archive -Path artifacts/DataNest-Portable/* -DestinationPath artifacts/DataNest-Portable.zip -Force
+
+      - name: Upload portable release
+        uses: actions/upload-artifact@v4
+        with:
+          name: DataNest-Portable-Windows
+          path: artifacts/DataNest-Portable.zip

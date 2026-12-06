@@ -1,0 +1,107 @@
+/* DataNest design tokens — single source of truth (Design System §2–§4). */
+
+:root,
+[data-theme="light"] {
+  --bg: #f7f8fd;
+  --surface: #ffffff;
+  --surface-2: #f2f3fa;
+  --surface-3: #eceef7;
+  --elevated: #ffffff;
+  --border: #e5e7f2;
+  --border-strong: #d3d7e8;
+  --text: #171c48;
+  --text-2: #69708f;
+  --muted: #9298b0;
+  --primary: #6852e8;
+  --primary-hover: #5842d3;
+  --primary-soft: #eeeafe;
+  --primary-light: #f5f2ff;
+  --secondary: #5368d9;
+  --success: #18b58c;
+  --warning: #f2a044;
+  --danger: #e94e68;
+  --danger-soft: #fdeef1;
+  --info: #4389e8;
+  --gold: #f2a044;
+  --shadow-sm: 0 1px 2px rgba(23, 28, 72, 0.05);
+  --shadow-md: 0 6px 20px rgba(23, 28, 72, 0.08);
+  --shadow-lg: 0 18px 44px rgba(23, 28, 72, 0.16);
+  --gradient-primary: linear-gradient(135deg, #7b68f0, #5842d3);
+  --glass: rgba(255, 255, 255, 0.82);
+}
+
+[data-theme="dark"] {
+  --bg: #111426;
+  --surface: #191e34;
+  --surface-2: #222842;
+  --surface-3: #282f4d;
+  --elevated: #282f4d;
+  --border: #343b5a;
+  --border-strong: #454e73;
+  --text: #f0f1fc;
+  --text-2: #b0b6d0;
+  --muted: #858eae;
+  --primary: #9383ff;
+  --primary-hover: #ab9dff;
+  --primary-soft: #342d5f;
+  --primary-light: #2a2650;
+  --secondary: #8ea2f2;
+  --success: #38cba5;
+  --warning: #ffb65d;
+  --danger: #ff7188;
+  --danger-soft: #3d2436;
+  --info: #6fa8f5;
+  --gold: #ffb65d;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.55);
+  --gradient-primary: linear-gradient(135deg, #a794ff, #7b68f0);
+  --glass: rgba(25, 30, 52, 0.86);
+}
+
+:root {
+  /* spacing scale (4px system) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+
+  /* radii */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-card: 14px;
+  --r-lg: 16px;
+  --r-xl: 18px;
+
+  /* typography */
+  --font-sans: "IBM Plex Sans Arabic", "Segoe UI", "Inter", "Tajawal",
+    system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --fs-title: 1.5rem;
+  --fs-section: 1.125rem;
+  --fs-card: 1rem;
+  --fs-body: 0.875rem;
+  --fs-small: 0.8125rem;
+  --fs-caption: 0.75rem;
+  --fs-stat: 1.625rem;
+
+  /* density-driven sizes */
+  --row-h: 40px;
+  --cell-pad-y: 6px;
+  --btn-h: 36px;
+  --header-h: 68px;
+  --search-h: 52px;
+  --stat-h: 104px;
+  --transition-fast: 140ms ease;
+  --transition-med: 200ms ease;
+}
+
+[data-density="compact"] {
+  --row-h: 32px;
+  --cell-pad-y: 3px;
+  --btn-h: 30px;
+  --fs-body: 0.8125rem;
+  --fs-small: 0.75rem;
+}

@@ -1,0 +1,294 @@
+# Third-party licenses
+
+DataNest is dual-licensed MIT OR Apache-2.0. The dependencies below retain their own licenses; this report lists what ships (workspace crates) and the frontend bundle.
+
+## Rust crates (156)
+
+- adler2 2.0.1
+- ahash 0.8.16
+- android_system_properties 0.1.7
+- arbitrary 1.5.0
+- autocfg 1.5.1
+- bitflags 2.13.2
+- block-buffer 0.10.4
+- bumpalo 3.20.4
+- byteorder 1.5.1
+- calamine 0.26.1
+- cc 1.13.0
+- cfg-if 1.0.5
+- chrono 0.4.45
+- codepage 0.1.3
+- core-foundation-sys 0.8.7
+- core_detect 1.0.0
+- cpufeatures 0.2.17
+- crc32fast 1.5.6
+- crossbeam-utils 0.8.23
+- crypto-common 0.1.7
+- cssparser 0.31.2
+- cssparser-macros 0.6.1
+- csv 1.4.0
+- csv-core 0.1.13
+- datanest-app 1.0.0
+- datanest-core 1.0.0
+- datanest-export 1.0.0
+- datanest-import 1.0.0
+- datanest-storage 1.0.0
+- datanest-writeback 1.0.0
+- derive_arbitrary 1.5.0
+- derive_more 0.99.20
+- digest 0.10.7
+- displaydoc 0.2.7
+- dtoa 1.0.11
+- dtoa-short 0.3.5
+- ego-tree 0.6.3
+- encoding_rs 0.8.44
+- equivalent 1.0.3
+- errno 0.3.15
+- fallible-iterator 0.3.0
+- fallible-streaming-iterator 0.1.9
+- fastrand 2.5.0
+- find-msvc-tools 0.1.17
+- flate2 1.1.11
+- futf 0.1.5
+- futures-core 0.3.34
+- futures-task 0.3.34
+- futures-util 0.3.34
+- fxhash 0.2.1
+- generic-array 0.14.7
+- getopts 0.2.24
+- getrandom 0.2.17
+- getrandom 0.4.3
+- hashbrown 0.14.5
+- hashbrown 0.17.2
+- hashlink 0.9.1
+- html5ever 0.27.0
+- iana-time-zone 0.1.65
+- iana-time-zone-haiku 0.1.2
+- indexmap 2.14.2
+- itoa 1.0.19
+- js-sys 0.3.107
+- libc 0.2.191
+- libsqlite3-sys 0.30.1
+- linux-raw-sys 0.12.1
+- lock_api 0.4.14
+- log 0.4.35
+- mac 0.1.1
+- markup5ever 0.12.1
+- memchr 2.8.4
+- miniz_oxide 0.9.1
+- multiversion_no_op 1.0.0
+- new_debug_unreachable 1.0.6
+- num-traits 0.2.19
+- once_cell 1.21.4
+- parking_lot 0.12.5
+- parking_lot_core 0.9.12
+- phf 0.10.1
+- phf 0.11.3
+- phf_codegen 0.10.0
+- phf_codegen 0.11.3
+- phf_generator 0.10.0
+- phf_generator 0.11.3
+- phf_macros 0.11.3
+- phf_shared 0.10.0
+- phf_shared 0.11.3
+- pin-project-lite 0.2.19
+- pkg-config 0.3.34
+- ppv-lite86 0.2.21
+- precomputed-hash 0.1.1
+- proc-macro2 1.0.107
+- quick-xml 0.31.0
+- quick-xml 0.36.2
+- quote 1.0.47
+- r-efi 6.0.0
+- rand 0.8.8
+- rand_chacha 0.3.1
+- rand_core 0.6.4
+- redox_syscall 0.5.18
+- rusqlite 0.32.1
+- rust_xlsxwriter 0.79.4
+- rustix 1.1.6
+- rustversion 1.0.23
+- ryu 1.0.23
+- scopeguard 1.2.0
+- scraper 0.20.0
+- selectors 0.25.0
+- serde 1.0.229
+- serde_core 1.0.229
+- serde_derive 1.0.229
+- serde_json 1.0.154
+- servo_arc 0.3.0
+- sha2 0.10.9
+- shlex 2.0.1
+- simd-adler32 0.3.10
+- simdutf8 0.1.5
+- siphasher 0.3.11
+- siphasher 1.0.4
+- slab 0.4.12
+- smallvec 1.16.6
+- stable_deref_trait 1.2.1
+- string_cache 0.8.9
+- string_cache_codegen 0.5.4
+- syn 2.0.119
+- syn 3.0.10
+- tempfile 3.27.0
+- tendril 0.4.3
+- thiserror 1.0.69
+- thiserror 2.0.21
+- thiserror-impl 1.0.69
+- thiserror-impl 2.0.21
+- typenum 1.20.1
+- unicode-ident 1.0.27
+- unicode-width 0.2.3
+- utf-8 0.7.6
+- uuid 1.29.3
+- vcpkg 0.2.15
+- version_check 0.9.5
+- wasi 0.11.1+wasi-snapshot-preview1
+- wasm-bindgen 0.2.130
+- wasm-bindgen-macro 0.2.130
+- wasm-bindgen-macro-support 0.2.130
+- wasm-bindgen-shared 0.2.130
+- windows-core 0.62.2
+- windows-implement 0.60.2
+- windows-interface 0.59.3
+- windows-link 0.2.1
+- windows-result 0.4.1
+- windows-strings 0.5.1
+- windows-sys 0.61.2
+- zerocopy 0.8.66
+- zerocopy-derive 0.8.66
+- zip 2.2.0
+- zmij 1.0.23
+- zopfli 0.8.4
+
+## npm packages (direct + transitive, frontend)
+
+Total resolved entries: 120
+
+- @babel/code-frame
+- @babel/compat-data
+- @babel/core
+- @babel/generator
+- @babel/helper-compilation-targets
+- @babel/helper-globals
+- @babel/helper-module-imports
+- @babel/helper-module-transforms
+- @babel/helper-plugin-utils
+- @babel/helper-string-parser
+- @babel/helper-validator-identifier
+- @babel/helper-validator-option
+- @babel/helpers
+- @babel/parser
+- @babel/plugin-transform-react-jsx-self
+- @babel/plugin-transform-react-jsx-source
+- @babel/template
+- @babel/traverse
+- @babel/types
+- @esbuild/aix-ppc64
+- @esbuild/android-arm
+- @esbuild/android-arm64
+- @esbuild/android-x64
+- @esbuild/darwin-arm64
+- @esbuild/darwin-x64
+- @esbuild/freebsd-arm64
+- @esbuild/freebsd-x64
+- @esbuild/linux-arm
+- @esbuild/linux-arm64
+- @esbuild/linux-ia32
+- @esbuild/linux-loong64
+- @esbuild/linux-mips64el
+- @esbuild/linux-ppc64
+- @esbuild/linux-riscv64
+- @esbuild/linux-s390x
+- @esbuild/linux-x64
+- @esbuild/netbsd-x64
+- @esbuild/openbsd-x64
+- @esbuild/sunos-x64
+- @esbuild/win32-arm64
+- @esbuild/win32-ia32
+- @esbuild/win32-x64
+- @jridgewell/gen-mapping
+- @jridgewell/remapping
+- @jridgewell/resolve-uri
+- @jridgewell/sourcemap-codec
+- @jridgewell/trace-mapping
+- @rolldown/pluginutils
+- @rollup/rollup-android-arm-eabi
+- @rollup/rollup-android-arm64
+- @rollup/rollup-android-x64
+- @rollup/rollup-darwin-arm64
+- @rollup/rollup-darwin-x64
+- @rollup/rollup-freebsd-arm64
+- @rollup/rollup-freebsd-x64
+- @rollup/rollup-linux-arm-gnueabihf
+- @rollup/rollup-linux-arm-musleabihf
+- @rollup/rollup-linux-arm64-gnu
+- @rollup/rollup-linux-arm64-musl
+- @rollup/rollup-linux-loong64-gnu
+- @rollup/rollup-linux-loong64-musl
+- @rollup/rollup-linux-ppc64-gnu
+- @rollup/rollup-linux-ppc64-musl
+- @rollup/rollup-linux-riscv64-gnu
+- @rollup/rollup-linux-riscv64-musl
+- @rollup/rollup-linux-s390x-gnu
+- @rollup/rollup-linux-x64-gnu
+- @rollup/rollup-linux-x64-musl
+- @rollup/rollup-openbsd-x64
+- @rollup/rollup-openharmony-arm64
+- @rollup/rollup-win32-arm64-msvc
+- @rollup/rollup-win32-ia32-msvc
+- @rollup/rollup-win32-x64-gnu
+- @rollup/rollup-win32-x64-msvc
+- @tanstack/react-virtual
+- @tanstack/virtual-core
+- @tauri-apps/api
+- @tauri-apps/plugin-dialog
+- @tauri-apps/plugin-opener
+- @types/babel__core
+- @types/babel__generator
+- @types/babel__template
+- @types/babel__traverse
+- @types/estree
+- @types/prop-types
+- @types/react
+- @types/react-dom
+- @vitejs/plugin-react
+- baseline-browser-mapping
+- browserslist
+- caniuse-lite
+- convert-source-map
+- csstype
+- debug
+- electron-to-chromium
+- esbuild
+- escalade
+- fsevents
+- gensync
+- js-tokens
+- jsesc
+- json5
+- loose-envify
+- lru-cache
+- ms
+- nanoid
+- node-releases
+- picocolors
+- postcss
+- react
+- react-dom
+- react-refresh
+- rollup
+- scheduler
+- semver
+- source-map-js
+- typescript
+- update-browserslist-db
+- vite
+- yallist
+
+## Notes
+
+- SQLite is amalgamated via the `bundled` feature of rusqlite (public domain SQLite source).
+- Excel reading via calamine (MIT); XLSX writing via rust_xlsxwriter (MIT/Apache-2.0).
+- Icons in `src-tauri/icons` are generated by `scripts/make_icons.py` (original artwork).
+

@@ -1,0 +1,35 @@
+[package]
+name = "datanest"
+version = "1.0.0"
+description = "DataNest — universal local-first data library and viewer for Windows"
+authors = ["DataNest Team"]
+license = "MIT OR Apache-2.0"
+edition = "2021"
+rust-version = "1.82"
+
+[lib]
+name = "datanest_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+datanest-core = { path = "../crates/datanest-core" }
+datanest-storage = { path = "../crates/datanest-storage" }
+datanest-import = { path = "../crates/datanest-import" }
+datanest-export = { path = "../crates/datanest-export" }
+datanest-writeback = { path = "../crates/datanest-writeback" }
+datanest-app = { path = "../crates/datanest-app" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = "symbols"
+panic = "abort"

@@ -1,0 +1,26 @@
+# Rust
+/target
+**/target
+Cargo.lock.bak
+
+# Node
+node_modules/
+ui/dist/
+ui/.vite/
+*.tsbuildinfo
+
+# Tauri
+src-tauri/gen/
+src-tauri/target/
+src-tauri/icons/*.ico.bak
+
+# App artifacts
+/dist/
+artifacts/
+*.log
+
+# Local databases / scratch
+*.db
+*.db-wal
+*.db-shm
+scratch/

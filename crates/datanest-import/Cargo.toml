@@ -1,0 +1,21 @@
+[package]
+name = "datanest-import"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Streaming import readers for DataNest formats"
+
+[dependencies]
+datanest-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+csv.workspace = true
+encoding_rs.workspace = true
+calamine.workspace = true
+quick-xml.workspace = true
+scraper.workspace = true
+zip.workspace = true
+rusqlite = { workspace = true, features = ["bundled"] }
+thiserror.workspace = true
