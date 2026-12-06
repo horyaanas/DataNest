@@ -5,7 +5,7 @@ description = "DataNest — universal local-first data library and viewer for Wi
 authors = ["DataNest Team"]
 license = "MIT OR Apache-2.0"
 edition = "2021"
-rust-version = "1.82"
+rust-version = "1.85"
 
 [lib]
 name = "datanest_lib"
