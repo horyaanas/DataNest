@@ -3,10 +3,9 @@
 //! The main window owns Home/Library. Datasets, records, settings and the
 //! import wizard open as real independent OS windows (one per dataset).
 
-use datanest_app::DataNestApp;
+use datanest_app::{DataNestApp, EditOutcome};
 use datanest_core::format::DataFormat;
 use datanest_core::model::*;
-use datanest_core::ports::ProgressSink;
 use std::collections::{BTreeMap, HashMap};
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -186,12 +185,11 @@ async fn import_files(
     let flag = register_cancel(&state, &job_id);
     let nest = state.app.clone();
     let handle = app_handle.clone();
+    let job_id_inner = job_id.clone();
     let result = tauri::async_runtime::spawn_blocking(move || {
-        let mut options = options.unwrap_or_default();
-        let plan = nest.import_plan_items(&paths, &options)?;
-        let _ = &mut options;
-        let mut plan = plan;
-        plan.job_id = Some(job_id.clone());
+        let options = options.unwrap_or_default();
+        let mut plan = nest.import_plan_items(&paths, &options)?;
+        plan.job_id = Some(job_id_inner);
         let mut progress = TauriProgress {
             handle,
             flag,
@@ -214,9 +212,10 @@ async fn import_plan(
     let flag = register_cancel(&state, &job_id);
     let nest = state.app.clone();
     let handle = app_handle.clone();
+    let job_id_inner = job_id.clone();
     let result = tauri::async_runtime::spawn_blocking(move || {
         let mut plan = plan;
-        plan.job_id = Some(job_id.clone());
+        plan.job_id = Some(job_id_inner);
         let mut progress = TauriProgress { handle, flag };
         nest.import_plan(&plan, &mut progress)
     })
@@ -548,7 +547,7 @@ fn reveal_source(state: State<'_, AppState>, source_id: String) -> Result<(), St
         .parent()
         .map(|p| p.to_path_buf())
         .unwrap_or_else(|| path.clone());
-    tauri_plugin_opener::open_path(target.to_string_lossy(), None::<&str>)
+    tauri_plugin_opener::open_path(target.as_path(), None::<&str>)
         .map_err(|e| e.to_string())
 }
 
